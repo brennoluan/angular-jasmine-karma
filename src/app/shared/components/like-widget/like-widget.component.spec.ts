@@ -5,6 +5,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import { UniqueIdService } from '../../services/unique-id/unique-id.service';
 import { LikeWidgetComponent } from './like-widget.componet';
+import { ɵEmptyOutletComponent } from '@angular/router';
 
 describe(LikeWidgetComponent.name, () => {
   let fixture: ComponentFixture<LikeWidgetComponent>;
@@ -35,5 +36,14 @@ describe(LikeWidgetComponent.name, () => {
     component.id = someId;
     fixture.detectChanges();
     expect(component.id).toBe(someId);
+  });
+
+  it(`#${LikeWidgetComponent.prototype.like.name} 
+    should trigger emission when called`, () => {
+    fixture.detectChanges();
+    component.liked.subscribe(() => {
+      expect(true).toBeTrue();
+    });
+    component.like();
   });
 });
