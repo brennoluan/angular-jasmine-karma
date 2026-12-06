@@ -5,6 +5,6 @@ describe(UniqueIdService.name, () => {
     const service = new UniqueIdService();
     const prefix = 'animal';
     const id = service.generateUNiqueIDWithPrefix(prefix);
-    expect(id).toContain(`${prefix}-`);
+    expect(id.startsWith(`${prefix}-`)).toBeTrue();
   });
 });
