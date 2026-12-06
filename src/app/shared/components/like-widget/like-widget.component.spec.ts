@@ -24,4 +24,16 @@ describe(LikeWidgetComponent.name, () => {
   it('Should create the component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('Should auto generate ID when id input property is missing', () => {
+    fixture.detectChanges();
+    expect(component.id).toBeTruthy();
+  });
+
+  it('Should not generate ID when id input property is present', () => {
+    const someId = 'someId';
+    component.id = someId;
+    fixture.detectChanges();
+    expect(component.id).toBe(someId);
+  });
 });
