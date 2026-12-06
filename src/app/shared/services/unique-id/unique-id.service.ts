@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 export class UniqueIdService {
   private numberOfGeneratedIds = 0;
 
-  public generateUNiqueIDWithPrefix(prefix: string): string {
+  public generateUniqueIDWithPrefix(prefix: string): string {
     if (!prefix) {
       throw new Error('Prefix can not be empty');
     }
