@@ -7,13 +7,15 @@ describe(UniqueIdService.name, () => {
     service = new UniqueIdService();
   });
 
-  it(`#${UniqueIdService.prototype.generateUniqueIDWithPrefix.name} should generate a unique id when called with prefix`, () => {
+  it(`#${UniqueIdService.prototype.generateUniqueIDWithPrefix.name} 
+    should generate a unique id when called with prefix`, () => {
     const prefix = 'app';
     const id = service.generateUniqueIDWithPrefix(prefix);
     expect(id.startsWith(`${prefix}-`)).toBeTrue();
   });
 
-  it(`#${UniqueIdService.prototype.generateUniqueIDWithPrefix.name} should not generate duplicate IDs when called multiple times`, () => {
+  it(`#${UniqueIdService.prototype.generateUniqueIDWithPrefix.name} 
+    should not generate duplicate IDs when called multiple times`, () => {
     const ids = new Set();
     for (let i = 0; i < 50; i++) {
       ids.add(service.generateUniqueIDWithPrefix('app'));
@@ -21,9 +23,18 @@ describe(UniqueIdService.name, () => {
     expect(ids.size).toBe(50);
   });
 
-  it(`#${UniqueIdService.prototype.getNumberOfGenerateUniqueIds.name} should return the number of generated ids when called`, () => {
+  it(`#${UniqueIdService.prototype.getNumberOfGenerateUniqueIds.name} 
+    should return the number of generated ids when called`, () => {
     service.generateUniqueIDWithPrefix('app');
     service.generateUniqueIDWithPrefix('app');
     expect(service.getNumberOfGenerateUniqueIds()).toBe(2);
+  });
+
+  it(`#${UniqueIdService.prototype.generateUniqueIDWithPrefix.name}
+    should throw when called with empty`, () => {
+    const emptyValues = [null, undefined, ''];
+    emptyValues.forEach((emptyValue) => {
+      expect(() => service.generateUniqueIDWithPrefix(emptyValue)).toThrow();
+    });
   });
 });
